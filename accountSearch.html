@@ -1,0 +1,148 @@
+<template>
+
+    <template if:true={isLoading}>
+    <lightning-spinner 
+        alternative-text="Processing..." 
+        size="medium">
+    </lightning-spinner>
+    </template>
+
+    <lightning-card title="Account Search">
+        
+        <!--  BUTTON BAR -->
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+
+            <!-- LEFT -->
+            <lightning-button
+                label="New Account"
+                icon-name="utility:user"
+                variant="brand"
+                onclick={openCreateModal}>
+            </lightning-button>
+
+            <!-- RIGHT -->
+            <template if:true={isDeleteVisible}>
+           <lightning-button
+             label="Delete Selected"
+             icon-name="utility:delete"
+             variant="brand"
+             onclick={handleDeleteSelected}>
+        </lightning-button>
+         </template>
+
+        </div>
+
+        <!--  SEARCH -->
+        <lightning-input
+            label="Search Account"
+            onchange={handleChange}>
+        </lightning-input>
+
+        <br>
+
+        <!--  TABLE -->
+        <lightning-datatable
+            key-field="Id"
+            data={accounts}
+            columns={columns}
+            onrowaction={handleRowAction}
+            onrowselection={handleRowSelection}>
+        </lightning-datatable>
+
+    </lightning-card>
+    
+
+
+    <!--  CREATE ACCOUNT POPUP -->
+    <template if:true={isCreateModalOpen}>
+        <section class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2>Create Account</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <lightning-input label="Name" onchange={handleName}></lightning-input>
+                    <lightning-input label="Industry" onchange={handleIndustry}></lightning-input>
+                    <lightning-input label="City" onchange={handleCity}></lightning-input>
+                    <lightning-input label="State" onchange={handleState}></lightning-input>
+                    <lightning-input label="Phone" onchange={handlePhone}></lightning-input>
+
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closeCreateModal}></lightning-button>
+                    <lightning-button label="Save" variant="brand" onclick={handleCreateAccount}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+    <!--  CONTACT POPUP -->
+    <template if:true={isModalOpen}>
+        <section class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2>Contact List</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={contacts}
+                        columns={contactColumns}
+                        onrowaction={handleContactAction}>
+                    </lightning-datatable>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={closeModal}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+    <!-- COMMON DELETE POPUP (ALL TYPES) -->
+    <template if:true={isDeleteModalOpen}>
+        <section class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2>Confirm Delete</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Are you sure you want to delete this record?</p>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        label="Cancel" 
+                        onclick={closeDeleteModal}>
+                    </lightning-button>
+
+                    <lightning-button 
+                        label="Delete" 
+                        variant="destructive"
+                        onclick={confirmDelete}>
+                    </lightning-button>
+                </footer>
+
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>
